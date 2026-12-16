@@ -8,7 +8,7 @@ const ADMIN_PAGE = 'cuando-quieras-woocommerce';
 
 function register_admin_page(): void
 {
-    add_submenu_page('woocommerce', 'Cuando Quieras', 'Cuando Quieras', 'manage_woocommerce', ADMIN_PAGE, __NAMESPACE__ . '\render_admin_page');
+    add_submenu_page('woocommerce', 'UniPay', 'UniPay', 'manage_woocommerce', ADMIN_PAGE, __NAMESPACE__ . '\render_admin_page');
 }
 
 function authorize_admin_action(string $action): void
@@ -36,7 +36,7 @@ function handle_connect(): void
 {
     authorize_admin_action('cqwc_connect');
     $result = dashboard_url() === ''
-        ? new \WP_Error('cqwc_dashboard_missing', 'Pide al responsable técnico que configure el enlace a Cuando Quieras y vuelve a intentarlo.')
+        ? new \WP_Error('cqwc_dashboard_missing', 'Pide al responsable técnico que configure el enlace a UniPay y vuelve a intentarlo.')
         : connect(posted_text('pairing_code'));
     redirect_with_notice(!is_wp_error($result), is_wp_error($result) ? $result->get_error_message() : 'Tienda conectada.', 'connect');
 }
@@ -94,7 +94,7 @@ function finish_plugin_connection(): void
         redirect_with_notice(false, 'Se canceló la autorización. Puedes volver a conectar cuando quieras.', 'connect');
     }
     $dashboard = dashboard_url();
-    if ($dashboard === '') redirect_with_notice(false, 'El enlace a Cuando Quieras no está configurado.', 'connect');
+    if ($dashboard === '') redirect_with_notice(false, 'El enlace a UniPay no está configurado.', 'connect');
     $result = exchange_plugin_authorization($authorization, $verifier);
     if (is_wp_error($result)) redirect_with_notice(false, 'No se pudo completar la conexión. Vuelve a iniciarla desde WordPress.', 'connect');
     delete_transient($key);
@@ -115,7 +115,7 @@ function handle_import(): void
     $result = import_order($id, true);
     redirect_with_notice(
         !is_wp_error($result),
-        is_wp_error($result) ? $result->get_error_message() : sprintf('Pedido #%d disponible en Cuando Quieras (%s).', $id, $result),
+        is_wp_error($result) ? $result->get_error_message() : sprintf('Pedido #%d disponible en UniPay (%s).', $id, $result),
         'import'
     );
 }
@@ -138,7 +138,7 @@ function render_admin_page(): void
     $configured = api_url() !== '' && $dashboard !== '';
     ?>
     <div class="wrap">
-        <h1>Cuando Quieras</h1>
+        <h1>UniPay</h1>
         <?php if (is_array($notice)) : ?>
             <div class="notice notice-<?php echo $notice['success'] ? 'success' : 'error'; ?>" role="status">
                 <p><?php echo esc_html($notice['message']); ?></p>
@@ -150,23 +150,23 @@ function render_admin_page(): void
                 <p><strong>Tienda conectada</strong></p>
             <?php endif; ?>
             <?php if ($dashboard !== '') : ?>
-                <p><a class="button button-primary" href="<?php echo esc_url($dashboard . '/orders'); ?>">Ver pedidos en Cuando Quieras</a></p>
+                <p><a class="button button-primary" href="<?php echo esc_url($dashboard . '/orders'); ?>">Ver pedidos en UniPay</a></p>
             <?php endif; ?>
         <?php else : ?>
             <p><strong>Tienda sin conectar</strong></p>
         <?php endif; ?>
 
         <?php if (!$configured) : ?>
-            <div class="notice notice-warning"><p>Pide al responsable técnico que configure las direcciones de Cuando Quieras. Después recarga esta pantalla para conectar.</p></div>
+            <div class="notice notice-warning"><p>Pide al responsable técnico que configure las direcciones de UniPay. Después recarga esta pantalla para conectar.</p></div>
         <?php else : ?>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                 <input type="hidden" name="action" value="cqwc_start_connection">
                 <?php wp_nonce_field('cqwc_start_connection'); ?>
-                <?php submit_button($connected ? 'Reconectar con Cuando Quieras' : 'Conectar con Cuando Quieras'); ?>
+                <?php submit_button($connected ? 'Reconectar con UniPay' : 'Conectar con UniPay'); ?>
             </form>
             <details<?php echo ($notice['action'] ?? '') === 'connect' && empty($notice['success']) ? ' open' : ''; ?>>
                 <summary>Conectar con un código</summary>
-            <p>Pega el código de un solo uso de Cuando Quieras. Vence en 10 minutos.</p>
+            <p>Pega el código de un solo uso de UniPay. Vence en 10 minutos.</p>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                 <input type="hidden" name="action" value="cqwc_connect">
                 <?php wp_nonce_field('cqwc_connect'); ?>

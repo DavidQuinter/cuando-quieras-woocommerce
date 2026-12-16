@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Cuando Quieras para WooCommerce
- * Description: Conecta la tienda, importa pedidos y registra pagos confirmados por Cuando Quieras.
+ * Plugin Name: UniPay para WooCommerce
+ * Description: Conecta la tienda, importa pedidos y registra pagos confirmados por UniPay.
  * Version: 0.3.1
  * Requires at least: 6.7
  * Requires PHP: 8.1
