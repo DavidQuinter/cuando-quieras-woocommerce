@@ -8,7 +8,7 @@ const CONNECTION_OPTION = 'cqwc_connection';
 const API_PATH = '/api/v1/integrations/woocommerce/';
 
 /**
- * Dirección de UniPay: la constante de wp-config.php si existe; si no, la de desarrollo en un
+ * Dirección de EaglyPay: la constante de wp-config.php si existe; si no, la de desarrollo en un
  * entorno local y la de producción en cualquier otro. Así el comerciante no configura nada.
  */
 function configured_url(string $setting, string $local_default, string $production_default): string
@@ -82,7 +82,7 @@ function api_post(string $operation, array $body, string $token = ''): array|\WP
 {
     $base = api_url();
     if ($base === '') {
-        return new \WP_Error('cqwc_api_missing', 'Pide al responsable técnico que configure la URL de UniPay y vuelve a intentarlo.');
+        return new \WP_Error('cqwc_api_missing', 'Pide al responsable técnico que configure la URL de EaglyPay y vuelve a intentarlo.');
     }
 
     $headers = ['Accept' => 'application/json', 'Content-Type' => 'application/json'];
@@ -99,7 +99,7 @@ function api_post(string $operation, array $body, string $token = ''): array|\WP
         'limit_response_size' => 32768,
     ]);
     if (is_wp_error($response)) {
-        return new \WP_Error('cqwc_unreachable', 'No se pudo contactar a UniPay. Verifica que el servicio esté activo y reintenta.', ['retry' => true]);
+        return new \WP_Error('cqwc_unreachable', 'No se pudo contactar a EaglyPay. Verifica que el servicio esté activo y reintenta.', ['retry' => true]);
     }
 
     $status = (int) wp_remote_retrieve_response_code($response);
@@ -117,17 +117,17 @@ function api_post(string $operation, array $body, string $token = ''): array|\WP
     }
 
     $message = match (true) {
-        $status === 401 && $operation === 'pair' => 'El código venció o ya se usó. Genera un código nuevo en UniPay y reintenta.',
+        $status === 401 && $operation === 'pair' => 'El código venció o ya se usó. Genera un código nuevo en EaglyPay y reintenta.',
         $status === 401 => 'La credencial de la tienda ya no es válida. Vuelve a conectar con un código nuevo y reintenta.',
-        $status === 403 => 'El comercio no tiene permiso para esta operación. Revisa el comercio seleccionado en UniPay.',
+        $status === 403 => 'El comercio no tiene permiso para esta operación. Revisa el comercio seleccionado en EaglyPay.',
         $status === 409 && $operation === 'pair' => 'La tienda ya está vinculada a otro comercio. Pide al responsable técnico que revise el vínculo.',
         $code === 'WOOCOMMERCE_ORDER_CHANGED' => 'El total cambió desde la importación. Revisa el pedido antes de cobrar.',
         $code === 'WOOCOMMERCE_ORDER_ALREADY_PAID' => 'WooCommerce ya registra este pedido como pagado.',
         $code === 'WOOCOMMERCE_ORDER_INELIGIBLE' => 'El pedido debe estar sin pagar, pendiente o en espera, con un total válido en MXN.',
-        $status === 404 => 'UniPay no encontró el recurso. Verifica la API y que la tienda de prueba esté configurada en el backend.',
-        $status === 422 => 'UniPay rechazó los datos. Verifica el código o el ID del pedido.',
-        $status >= 500 => 'UniPay no pudo completar la operación. Verifica el servicio y su acceso de lectura a WooCommerce y reintenta.',
-        default => 'UniPay devolvió una respuesta inesperada. Verifica la versión de la API y vuelve a intentarlo.',
+        $status === 404 => 'EaglyPay no encontró el recurso. Verifica la API y que la tienda de prueba esté configurada en el backend.',
+        $status === 422 => 'EaglyPay rechazó los datos. Verifica el código o el ID del pedido.',
+        $status >= 500 => 'EaglyPay no pudo completar la operación. Verifica el servicio y su acceso de lectura a WooCommerce y reintenta.',
+        default => 'EaglyPay devolvió una respuesta inesperada. Verifica la versión de la API y vuelve a intentarlo.',
     };
 
     return new \WP_Error('cqwc_api_error', $message, [
@@ -139,7 +139,7 @@ function api_post(string $operation, array $body, string $token = ''): array|\WP
 function connect(string $code): true|\WP_Error
 {
     if (!token_is_valid($code)) {
-        return new \WP_Error('cqwc_invalid_code', 'Pega el código completo de 43 caracteres emitido en UniPay.');
+        return new \WP_Error('cqwc_invalid_code', 'Pega el código completo de 43 caracteres emitido en EaglyPay.');
     }
 
     // Serializa los canjes locales para guardar el último token que emitió NestJS.

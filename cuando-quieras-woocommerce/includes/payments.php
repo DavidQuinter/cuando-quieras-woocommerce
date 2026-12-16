@@ -123,7 +123,7 @@ function receive_payment(\WP_REST_Request $request): \WP_REST_Response|\WP_Error
 
         $order->set_date_paid($paid_at);
         $order->set_payment_method('cuando_quieras');
-        $order->set_payment_method_title('UniPay (CoDi)');
+        $order->set_payment_method_title('EaglyPay (CoDi)');
         $order->payment_complete($transaction);
         $saved = wc_get_order($id);
         if (!$saved instanceof \WC_Order || $saved->get_transaction_id() !== $transaction || !$saved->get_date_paid()) {

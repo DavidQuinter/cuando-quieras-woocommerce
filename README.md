@@ -1,9 +1,9 @@
-# Cuando Quieras para WooCommerce
+# EaglyPay para WooCommerce
 
 ## Instalar y conectar
 
 1. Descarga [cuando-quieras-woocommerce.zip](cuando-quieras-woocommerce.zip). En WP Admin, abre **Plugins → Añadir plugin → Subir plugin**. Instala y activa el ZIP. WooCommerce debe estar activo.
-2. Abre **WooCommerce → Cuando Quieras** y pulsa **Conectar con Cuando Quieras**.
+2. Abre **WooCommerce → EaglyPay** y pulsa **Conectar con EaglyPay**.
 3. En el dashboard, elige el comercio y pulsa **Autorizar en WooCommerce**. Aprueba el acceso de lectura y volverás a **Integraciones**. El plugin completa el vínculo automáticamente.
 4. Importa o reenvía un pedido existente desde la pantalla del plugin, o espera el primer pedido elegible. Así el dashboard comprueba que la tienda puede enviar pedidos. **Conectar con un código** queda disponible si el vendedor necesita usar el método manual.
 
@@ -29,7 +29,7 @@ La instancia de prueba escuchaba solo en **127.0.0.1:3014**, con emisión CoDi d
 
 ## Operación y verificación
 
-- Direcciones de UniPay: por omisión el plugin usa producción (**https://api.cuandoquieras.club-ti.com** y **https://cuandoquieras.club-ti.com**), así que el comerciante no configura nada. Para desarrollo se pueden cambiar en **wp-config.php** con **CQWC_API_URL** (NestJS) y **CQWC_DASHBOARD_URL** (dashboard); fuera de un entorno local deben ser HTTPS. En **tienda-demo.local** o con `WP_ENVIRONMENT_TYPE=local`, los valores por omisión son **http://localhost:3000** y **http://localhost:5173**.
+- Direcciones de EaglyPay: por omisión el plugin usa producción (**https://api.cuandoquieras.club-ti.com** y **https://cuandoquieras.club-ti.com**), así que el comerciante no configura nada. Para desarrollo se pueden cambiar en **wp-config.php** con **CQWC_API_URL** (NestJS) y **CQWC_DASHBOARD_URL** (dashboard); fuera de un entorno local deben ser HTTPS. En **tienda-demo.local** o con `WP_ENVIRONMENT_TYPE=local`, los valores por omisión son **http://localhost:3000** y **http://localhost:5173**.
 - Para emitir un código de demo desde el backend actualizado, llama a **POST /api/v1/integrations/woocommerce/pairing-codes** desde una sesión comercial autenticada en un origen confiable. El dashboard deberá ofrecer este paso desde su interfaz.
 - Para actualizar el ZIP desde PowerShell, ejecuta **tar.exe -a -cf cuando-quieras-woocommerce.zip cuando-quieras-woocommerce** en este directorio.
 - Para repetir las pruebas del receptor, ejecuta **wp eval-file** con la ruta absoluta de **tests/wordpress-integration.php** desde el Site Shell de Local. Usa pedidos temporales y respuestas de prueba. Comprueba que el pedido de prueba sigue en espera tras una firma inválida o un importe distinto y que un pago válido repetido solo ejecuta una vez la acción de pago de WooCommerce.

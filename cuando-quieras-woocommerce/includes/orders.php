@@ -88,7 +88,7 @@ function import_order(int $id, bool $replay = false): string|\WP_Error
         if (!internal_order_id_is_valid($data['id'] ?? null)
             || ($data['externalReference'] ?? null) !== (string) $id || ($data['currency'] ?? null) !== 'MXN'
             || ($link !== [] && $link['order_id'] !== $data['id'])) {
-            return new \WP_Error('cqwc_invalid_import_response', 'La respuesta de UniPay no coincide con el pedido. Pide al responsable técnico que la revise.');
+            return new \WP_Error('cqwc_invalid_import_response', 'La respuesta de EaglyPay no coincide con el pedido. Pide al responsable técnico que la revise.');
         }
 
         $order->update_meta_data(ORDER_LINK_META, [

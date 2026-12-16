@@ -1,4 +1,4 @@
-# Contrato de Cuando Quieras para WooCommerce
+# Contrato de EaglyPay para WooCommerce
 
 ## Endpoints existentes, verificados en NestJS
 
@@ -22,11 +22,11 @@ Código revisado en C:\proyectos\demo: docs/woocommerce-import.md, src/integrati
 El backend actual usa WOOCOMMERCE_URL, WOOCOMMERCE_MERCHANT_ID, WOOCOMMERCE_CONSUMER_KEY y WOOCOMMERCE_CONSUMER_SECRET de una sola tienda. El canje devuelve storeId y storeToken. Para trasladar la autorización al vendedor desde WooCommerce:
 
 1. Crear un intento de autorización para la tienda y el comercio autenticado. Generar un estado de un solo uso que se vincule al comercio, al sitio HTTPS esperado y al intento pendiente. WooCommerce admite ese valor opaco en su parámetro **user_id**, que pertenece a la aplicación.
-2. Abrir **/wc-auth/v1/authorize** del sitio con **app_name=Cuando Quieras**, **scope=read**, **user_id**, **return_url** y **callback_url**. El vendedor aprueba en WooCommerce. [Autenticación oficial de WooCommerce](https://developer.woocommerce.com/docs/apis/rest-api/authentication/).
+2. Abrir **/wc-auth/v1/authorize** del sitio con **app_name=EaglyPay**, **scope=read**, **user_id**, **return_url** y **callback_url**. El vendedor aprueba en WooCommerce. [Autenticación oficial de WooCommerce](https://developer.woocommerce.com/docs/apis/rest-api/authentication/).
 3. Implementar el callback HTTPS accesible desde WordPress. WooCommerce envía key_id, user_id, consumer_key, consumer_secret y key_permissions por POST al servidor. Validar el intento, verificar el permiso de lectura, probar la clave contra la tienda esperada y almacenarla de manera segura por storeId. La URL de retorno solo informa la finalización tras confirmar el callback en el backend.
 4. Seleccionar las credenciales de la tienda vinculada en cada importación y prevalidación de cobro. Añadir rotación o revocación. El canje del plugin puede seguir usando el código breve mientras se implementa la redirección de vuelta a WP Admin.
 
-El ZIP implementa el canje por código y guarda el token en una opción del servidor WordPress que no se carga automáticamente. El vendedor trabaja desde una sola pantalla. Para la prueba local se aprovisionó una clave revocable de lectura con la etiqueta **Cuando Quieras demo local** en WooCommerce. Se entregó solo al proceso de NestJS de prueba. La clave y los secretos de pey quedan fuera del plugin y del proyecto.
+El ZIP implementa el canje por código y guarda el token en una opción del servidor WordPress que no se carga automáticamente. El vendedor trabaja desde una sola pantalla. Para la prueba local se aprovisionó una clave revocable de lectura con la etiqueta **EaglyPay demo local** en WooCommerce. Se entregó solo al proceso de NestJS de prueba. La clave y los secretos de pey quedan fuera del plugin y del proyecto.
 
 ## Contrato propuesto para sincronizar pagos
 

@@ -110,7 +110,7 @@ try {
     check(\CQWC\connect($code) === true, 'Pair succeeds.');
     $connected = $screen();
     check(str_contains($connected, 'Tienda conectada')
-        && str_contains($connected, 'Ver pedidos en UniPay')
+        && str_contains($connected, 'Ver pedidos en EaglyPay')
         && str_contains($connected, 'Importar o reenviar un pedido'), 'Connected screen offers dashboard and import.');
     check(\CQWC\connection()['store_id'] === $store_id && \CQWC\connection()['token'] === $token, 'Pair stores the token.');
     check(is_wp_error(\CQWC\connect($code)), 'Reused code fails.');
