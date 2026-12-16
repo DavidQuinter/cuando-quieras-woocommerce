@@ -7,11 +7,15 @@ defined('ABSPATH') || exit;
 const CONNECTION_OPTION = 'cqwc_connection';
 const API_PATH = '/api/v1/integrations/woocommerce/';
 
-function configured_url(string $setting, string $local_default): string
+/**
+ * Dirección de UniPay: la constante de wp-config.php si existe; si no, la de desarrollo en un
+ * entorno local y la de producción en cualquier otro. Así el comerciante no configura nada.
+ */
+function configured_url(string $setting, string $local_default, string $production_default): string
 {
     $local = wp_get_environment_type() === 'local'
         || wp_parse_url(home_url(), PHP_URL_HOST) === 'tienda-demo.local';
-    $url = defined($setting) ? constant($setting) : ($local ? $local_default : '');
+    $url = defined($setting) ? constant($setting) : ($local ? $local_default : $production_default);
     if (!is_string($url) || !filter_var($url, FILTER_VALIDATE_URL)) {
         return '';
     }
@@ -32,12 +36,12 @@ function configured_url(string $setting, string $local_default): string
 
 function api_url(): string
 {
-    return configured_url('CQWC_API_URL', 'http://localhost:3000');
+    return configured_url('CQWC_API_URL', 'http://localhost:3000', 'https://api.cuandoquieras.club-ti.com');
 }
 
 function dashboard_url(): string
 {
-    return configured_url('CQWC_DASHBOARD_URL', 'http://localhost:5173');
+    return configured_url('CQWC_DASHBOARD_URL', 'http://localhost:5173', 'https://cuandoquieras.club-ti.com');
 }
 
 function token_is_valid(mixed $value): bool

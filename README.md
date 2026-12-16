@@ -29,7 +29,7 @@ La instancia de prueba escuchaba solo en **127.0.0.1:3014**, con emisión CoDi d
 
 ## Operación y verificación
 
-- Direcciones que puede definir el operador en **wp-config.php**: **CQWC_API_URL** para NestJS y **CQWC_DASHBOARD_URL** para el dashboard. Fuera de un entorno local ambas deben ser HTTPS. En **tienda-demo.local**, los valores de desarrollo son **http://localhost:3000** y **http://localhost:5173** salvo configuración explícita.
+- Direcciones de UniPay: por omisión el plugin usa producción (**https://api.cuandoquieras.club-ti.com** y **https://cuandoquieras.club-ti.com**), así que el comerciante no configura nada. Para desarrollo se pueden cambiar en **wp-config.php** con **CQWC_API_URL** (NestJS) y **CQWC_DASHBOARD_URL** (dashboard); fuera de un entorno local deben ser HTTPS. En **tienda-demo.local** o con `WP_ENVIRONMENT_TYPE=local`, los valores por omisión son **http://localhost:3000** y **http://localhost:5173**.
 - Para emitir un código de demo desde el backend actualizado, llama a **POST /api/v1/integrations/woocommerce/pairing-codes** desde una sesión comercial autenticada en un origen confiable. El dashboard deberá ofrecer este paso desde su interfaz.
 - Para actualizar el ZIP desde PowerShell, ejecuta **tar.exe -a -cf cuando-quieras-woocommerce.zip cuando-quieras-woocommerce** en este directorio.
 - Para repetir las pruebas del receptor, ejecuta **wp eval-file** con la ruta absoluta de **tests/wordpress-integration.php** desde el Site Shell de Local. Usa pedidos temporales y respuestas de prueba. Comprueba que el pedido de prueba sigue en espera tras una firma inválida o un importe distinto y que un pago válido repetido solo ejecuta una vez la acción de pago de WooCommerce.
